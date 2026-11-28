@@ -1,0 +1,354 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Abderrahim Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: stacked full-width bands split by thick ink rules; hero = giant wordmark + framed cover poster; works = 3-up cards with orange label bars (as in the reference video). */
+:root {
+  --cream: #ebe8e1;
+  --cream-2: #e2ded5;
+  --teal: #0b4d52;
+  --orange: #f26a3d;
+  --ink: #15191b;
+  --muted: #4a5456;
+  --f-hero: "Archivo Black", "Arial Black", Impact, sans-serif;
+  --f-head: "Anton", "Arial Narrow", Impact, sans-serif;
+  --f-body: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.65;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+.wrap {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.band { padding-block: clamp(48px, 7vw, 88px); border-top: 6px solid var(--ink); }
+.band:first-of-type { border-top: 0; }
+
+/* top bar */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
+.brand { font-family: var(--f-head); letter-spacing: .08em; font-size: 1rem; text-transform: uppercase; color: var(--teal); text-decoration: none; }
+.nav ul { display: flex; gap: clamp(14px, 3vw, 36px); list-style: none; margin: 0; padding: 0; }
+.nav a { font-size: .8rem; font-weight: 700; text-decoration: none; }
+.nav a:hover { color: var(--orange); }
+.nav .dot { width: 22px; height: 22px; background: var(--orange); border-radius: 4px; display: block; }
+
+/* hero */
+.hero { padding-block: clamp(24px, 4vw, 48px) clamp(48px, 7vw, 80px); }
+.hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; position: relative; }
+.kicker { font-size: .72rem; letter-spacing: .5em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.hero h1 {
+  margin: 8px 0 0;
+  font-family: var(--f-hero);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 12.4vw, 10.5rem);
+  line-height: .95;
+  letter-spacing: -.02em;
+  color: var(--teal);
+}
+.hero-row { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: end; }
+.hero-meta { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.hero-meta .rule { width: 56px; height: 3px; background: var(--ink); }
+.hero-meta p { margin: 0; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--teal); max-width: 22ch; }
+.cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--orange); color: #fff; text-decoration: none;
+  padding: 12px 22px; border-radius: 999px; font-size: .82rem; font-weight: 700; letter-spacing: .04em;
+  box-shadow: 0 6px 0 rgba(21,25,27,.18);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.cta:hover { transform: translateY(-2px); box-shadow: 0 9px 0 rgba(21,25,27,.18); }
+.cover-frame {
+  position: relative; margin: 0; width: min(100%, 380px);
+  border: 4px solid var(--orange); border-radius: 18px; overflow: hidden; background: var(--ink);
+  box-shadow: 10px 12px 0 var(--teal);
+  transform: rotate(2deg);
+  cursor: zoom-in; padding: 0; display: block; font: inherit; color: inherit;
+}
+.cover-frame img { width: 100%; height: auto; }
+.sel { font-size: .8rem; text-align: left; line-height: 1.4; }
+.sel b { display: block; font-size: 1rem; }
+
+@media (min-width: 820px) {
+  .hero-row { grid-template-columns: 1fr auto 1fr; align-items: start; }
+  .cover-frame { margin-top: -5vw; margin-inline: 0; z-index: 2; width: 300px; }
+  .sel { text-align: right; }
+}
+
+/* section headings */
+.sec-head { text-align: center; margin-bottom: clamp(28px, 4vw, 48px); }
+.sec-head h2 { margin: 0; font-family: var(--f-head); font-weight: 400; text-transform: uppercase; font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.05; letter-spacing: .01em; color: var(--teal); text-wrap: balance; }
+.sec-head p { margin: 8px 0 0; font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; font-weight: 700; }
+
+/* about */
+.about { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; }
+.about .portrait {
+  justify-self: center; width: min(100%, 320px); aspect-ratio: 1; border-radius: 50%;
+  background: var(--teal); display: grid; place-items: center; position: relative;
+  border: 4px solid var(--ink);
+}
+.about .portrait span { font-family: var(--f-hero); font-size: clamp(4rem, 14vw, 6.5rem); color: var(--cream); line-height: 1; }
+.about .portrait::after { content: ""; position: absolute; right: 8%; bottom: 8%; width: 18%; aspect-ratio: 1; background: var(--orange); border-radius: 50%; border: 4px solid var(--cream); }
+.about h2 { margin: 0 0 14px; font-family: var(--f-head); font-weight: 400; text-transform: uppercase; font-size: clamp(2.2rem, 6vw, 3.8rem); color: var(--teal); line-height: 1.05; }
+.about .rule { width: 44px; height: 3px; background: var(--orange); margin-bottom: 16px; }
+.about p { margin: 0 0 22px; max-width: 52ch; }
+.tools { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.tool { width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; font-family: var(--f-hero); font-size: 1.35rem; box-shadow: 0 6px 14px rgba(21,25,27,.22); }
+.tool.ps { background: #001e36; color: #31a8ff; }
+.tool.ai { background: #330000; color: #ff9a00; }
+.tool.fg { background: #1e1e1e; color: #a259ff; }
+.tool.code { background: #0b4d52; color: #f26a3d; font-size: 1.05rem; letter-spacing: -.02em; }
+.tool-label { display: block; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; text-align: center; margin-top: 6px; font-family: var(--f-body); font-weight: 700; }
+@media (min-width: 820px) { .about { grid-template-columns: 340px 1fr; gap: 64px; } }
+
+/* work cards */
+.grid { display: grid; grid-template-columns: 1fr; gap: 26px; align-items: start; }
+@media (min-width: 620px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 940px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 30px; } .grid.four { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+.grid.four .card .cap { font-size: .72rem; letter-spacing: .08em; }
+.card {
+  all: unset; box-sizing: border-box; display: block; cursor: zoom-in;
+  border: 3px solid var(--orange); border-radius: 14px; overflow: hidden; background: #fff;
+  box-shadow: 0 10px 22px rgba(242,106,61,.28);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 16px 28px rgba(242,106,61,.38); }
+.card:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+.card img { width: 100%; height: auto; }
+.card .cap {
+  background: var(--orange); color: #fff; text-align: center; text-transform: uppercase;
+  font-size: .8rem; font-weight: 700; letter-spacing: .12em; padding: 11px 12px;
+}
+.note { max-width: 62ch; margin: 30px auto 0; text-align: center; font-size: .88rem; color: var(--muted); }
+
+/* contact */
+.contact { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+.contact h2 { margin: 0 0 10px; font-family: var(--f-head); font-weight: 400; text-transform: uppercase; font-size: clamp(2.2rem, 6vw, 3.8rem); color: var(--teal); line-height: 1.05; }
+.contact p { margin: 0 0 22px; }
+.contact ul { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 10px; }
+.contact li { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.contact li b { min-width: 6.5em; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--orange); }
+.contact li span { user-select: all; font-weight: 700; overflow-wrap: anywhere; }
+.logo-tile { justify-self: start; border: 4px solid var(--ink); border-radius: 18px; overflow: hidden; width: min(100%, 360px); background: var(--teal); box-shadow: 10px 12px 0 var(--orange); }
+@media (min-width: 820px) { .contact { grid-template-columns: 1.2fr 1fr; gap: 64px; } .logo-tile { justify-self: end; } }
+
+.thanks { text-align: center; padding-block: clamp(40px, 6vw, 72px); }
+.thanks h2 { margin: 0; font-family: var(--f-hero); font-weight: 400; text-transform: uppercase; color: var(--teal); font-size: clamp(2.6rem, 12vw, 9rem); line-height: 1; letter-spacing: -.01em; }
+.thanks p { margin: 14px 0 0; font-size: .75rem; letter-spacing: .5em; text-transform: uppercase; }
+footer { text-align: center; font-size: .72rem; color: var(--muted); padding-bottom: 28px; letter-spacing: .08em; }
+
+/* lightbox */
+.lb { position: fixed; inset: 0; z-index: 50; background: rgba(21,25,27,.92); display: none; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.lb.open { display: flex; }
+.lb figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; max-height: 100%; }
+.lb img { max-width: 100%; max-height: calc(100vh - 110px); width: auto; height: auto; border-radius: 10px; background: #fff; }
+.lb figcaption { color: #fff; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; text-align: center; }
+.lb button { position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--orange); color: #fff; font-size: 1.4rem; cursor: pointer; line-height: 1; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card, .cta { transition: none; } }
+</style>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top">Abderrahim</a>
+      <ul>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#work">My Work</a></li>
+        <li><a href="#contact">Contact Me</a></li>
+      </ul>
+      <span class="dot" aria-hidden="true"></span>
+    </nav>
+
+    <div class="hero-grid">
+      <p class="kicker">Graphic Designer</p>
+      <h1>PORTFOLIO</h1>
+      <div class="hero-row">
+        <div class="hero-meta">
+          <span class="rule"></span>
+          <p>Visual &amp; brand identity designer</p>
+          <a class="cta" href="#work">Scroll to explore &rarr;</a>
+        </div>
+        <button class="cover-frame" type="button" data-src="img/portfolio-cover.jpg" data-cap="Portfolio cover">
+          <img src="img/portfolio-cover.jpg" alt="Portfolio cover: a marble statue working on a laptop, surrounded by Photoshop, Illustrator and After Effects icons" width="1080" height="1350">
+        </button>
+        <div class="sel"><b>Selected Works</b>2025 &ndash; 2026</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div class="portrait" aria-hidden="true"><span>AR</span></div>
+    <div>
+      <h2>About Me &amp; Skills</h2>
+      <div class="rule"></div>
+      <p>I design logos, brand identities, social media posts and flyers. I make shops, cafés and training centers look clear and memorable, with bold type, strong colors and layouts that are easy to read at a glance. I also design interfaces in Figma and build them with HTML and CSS.</p>
+      <ul class="tools" aria-label="Tools">
+        <li><div class="tool ps">Ps</div><span class="tool-label">Photoshop</span></li>
+        <li><div class="tool ai">Ai</div><span class="tool-label">Illustrator</span></li>
+        <li><div class="tool fg">Fg</div><span class="tool-label">Figma</span></li>
+        <li><div class="tool code">&lt;/&gt;</div><span class="tool-label">HTML &amp; CSS</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Logo Design &amp; Branding</h2>
+      <p>Brand identity &amp; packaging</p>
+    </div>
+    <div class="grid">
+      <button class="card" type="button" data-src="img/bab-assaki-logo.jpg" data-cap="Bab Assaki, Café et Resto: logo">
+        <img src="img/bab-assaki-logo.jpg" alt="Bab Assaki Complexe Café et Resto logo, an arch with columns and a steaming cup" loading="lazy" width="1400" height="1400">
+        <div class="cap">Bab Assaki &middot; Logo</div>
+      </button>
+      <button class="card" type="button" data-src="img/bab-assaki-mockups-1.jpg" data-cap="Bab Assaki: social, cards and signage mockups">
+        <img src="img/bab-assaki-mockups-1.jpg" alt="Bab Assaki logo on an Instagram post, business cards and a dark brand photo" loading="lazy" width="1400" height="840">
+        <div class="cap">Bab Assaki &middot; Mockups</div>
+      </button>
+      <button class="card" type="button" data-src="img/bab-assaki-mockups-3.jpg" data-cap="Bab Assaki: merchandise and packaging">
+        <img src="img/bab-assaki-mockups-3.jpg" alt="Bab Assaki logo on a t-shirt, coffee pouch, sticker and paper bag" loading="lazy" width="1400" height="840">
+        <div class="cap">Bab Assaki &middot; Merch</div>
+      </button>
+      <button class="card" type="button" data-src="img/bab-assaki-mockups-2.jpg" data-cap="Bab Assaki: alternative mark and icon set">
+        <img src="img/bab-assaki-mockups-2.jpg" alt="Alternative Bab Assaki sunburst arch mark with coffee and croissant icons" loading="lazy" width="1400" height="840">
+        <div class="cap">Bab Assaki &middot; Alt Mark</div>
+      </button>
+      <button class="card" type="button" data-src="img/qahwa-branding.jpg" data-cap="Qahwa: Arabic coffee brand identity">
+        <img src="img/qahwa-branding.jpg" alt="Arabic calligraphy coffee logo on signage, cups, bag and coffee beans" loading="lazy" width="1400" height="840">
+        <div class="cap">Qahwa &middot; Coffee Brand</div>
+      </button>
+      <button class="card" type="button" data-src="img/tech-for-hope.jpg" data-cap="Tech for hope: logo">
+        <img src="img/tech-for-hope.jpg" alt="Tech for hope logo in blue and cyan on teal" loading="lazy" width="1400" height="990">
+        <div class="cap">Tech for Hope &middot; Logo</div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Social Media Post</h2>
+      <p>Social media campaign</p>
+    </div>
+    <div class="grid">
+      <button class="card" type="button" data-src="img/burger-blast.jpg" data-cap="Burger Blast: promo post">
+        <img src="img/burger-blast.jpg" alt="Burger Blast promo post with a double cheeseburger on an orange background" loading="lazy" width="1080" height="1350">
+        <div class="cap">Burger Blast</div>
+      </button>
+      <button class="card" type="button" data-src="img/happy-sunday.jpg" data-cap="Happy Sunday: event post">
+        <img src="img/happy-sunday.jpg" alt="Happy Sunday post with big blue type and a student in a lab coat" loading="lazy" width="1120" height="1400">
+        <div class="cap">Happy Sunday</div>
+      </button>
+      <button class="card" type="button" data-src="img/registration-poster.jpg" data-cap="Registration launch poster (Arabic / French)">
+        <img src="img/registration-poster.jpg" alt="Arabic and French registration launch poster on crumpled blue paper" loading="lazy" width="1080" height="1080">
+        <div class="cap">Registration Launch</div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Flyers &amp; Posters</h2>
+      <p>Print &amp; digital communication</p>
+    </div>
+    <div class="grid four">
+      <button class="card" type="button" data-src="img/ofppt-admin-flyer.jpg" data-cap="Administrative assistant program flyer (Arabic)">
+        <img src="img/ofppt-admin-flyer.jpg" alt="Arabic program flyer for the administrative assistant track" loading="lazy" width="1000" height="1415">
+        <div class="cap">Program Flyer</div>
+      </button>
+      <button class="card" type="button" data-src="img/satisfaction-client.jpg" data-cap="Management de la satisfaction client: training flyer">
+        <img src="img/satisfaction-client.jpg" alt="French flyer for a customer satisfaction management training" loading="lazy" width="990" height="1400">
+        <div class="cap">Training Flyer</div>
+      </button>
+      <button class="card" type="button" data-src="img/soldier-sunset.jpg" data-cap="Photo manipulation: soldier at sunset">
+        <img src="img/soldier-sunset.jpg" alt="Photo manipulation of a soldier crouching in front of a barn under a red sunset" loading="lazy" width="640" height="960">
+        <div class="cap">Photo Manipulation</div>
+      </button>
+      <button class="card" type="button" data-src="img/dfie-call-for-papers.jpg" data-cap="DFIE 2026: Call for Papers, international symposium poster">
+        <img src="img/dfie-call-for-papers.jpg" alt="Call for Papers poster for the DFIE international symposium, Agadir, 29-30 October 2026" loading="lazy" width="1000" height="1414">
+        <div class="cap">DFIE &middot; Call for Papers</div>
+      </button>
+    </div>
+    <p class="note">Tap any piece to see it full size.</p>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Let's Work Together!</h2>
+      <p>Need a logo, a brand identity or a set of posts that stand out? Send me a message with a short brief.</p>
+      <ul>
+        <li><b>WhatsApp</b><span><a href="https://wa.me/212623825332">+212 623 825 332</a></span></li>
+        <li><b>Email</b><span>ibeqaleneabderrahim@gmail.com</span></li>
+        <li><b>Behance</b><span><a href="https://www.behance.net/abderrahimibeqalene">behance.net/abderrahimibeqalene</a></span></li>
+      </ul>
+      <a class="cta" href="#top">Back to top &uarr;</a>
+    </div>
+    <div class="logo-tile">
+      <img src="img/portrait.jpg" alt="Portrait of Abderrahim" loading="lazy" width="800" height="800">
+    </div>
+  </div>
+</section>
+
+<section class="band thanks">
+  <div class="wrap">
+    <h2>Thank You</h2>
+    <p>For your attention</p>
+  </div>
+</section>
+<footer>&copy; 2026 Abderrahim &middot; Graphic design</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <button type="button" id="lbClose" aria-label="Close">&times;</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('lb'), img = document.getElementById('lbImg'),
+      cap = document.getElementById('lbCap'), last = null;
+  function open(btn) {
+    last = btn;
+    img.src = btn.getAttribute('data-src');
+    img.alt = btn.getAttribute('data-cap') || '';
+    cap.textContent = btn.getAttribute('data-cap') || '';
+    lb.hidden = false; lb.classList.add('open');
+    document.getElementById('lbClose').focus();
+  }
+  function close() {
+    lb.classList.remove('open'); lb.hidden = true; img.removeAttribute('src');
+    if (last) last.focus();
+  }
+  document.querySelectorAll('[data-src]').forEach(function (b) {
+    b.addEventListener('click', function () { open(b); });
+  });
+  lb.addEventListener('click', function (e) { if (e.target !== img) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
+})();
+</script>
+
+</body></html>
